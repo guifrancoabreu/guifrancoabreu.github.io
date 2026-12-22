@@ -10,6 +10,7 @@
 }
 * { box-sizing: border-box; }
 body, h1, h2, p, ul, blockquote { margin: 0; }
+p { text-wrap: balance; }
 a { color: inherit; text-underline-offset: .2em; }
 a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 ::selection { background: var(--ink); color: var(--paper); }
@@ -25,14 +26,12 @@ h2 { font-size: clamp(2.4rem, 5.6vw, 4rem); }
 .hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; width: min(100% - 40px, 1040px); height: 660px; margin: 0 auto; padding-top: 72px; }
 .hero h1 { margin-bottom: 24px; font-size: clamp(2.6rem, 7.5vw, 5.25rem); }
 .hero p { max-width: 30ch; margin-bottom: 24px; font-size: 1.2rem; line-height: 1.45; }
-.hero .hero-note { margin-top: 14px; font-size: .9375rem; }
 .hero .device { transform: rotate(6deg); }
 
 .authors { padding: 104px 0 112px; background: var(--paper); }
 .authors h2 { max-width: 24ch; font-size: clamp(1.35rem, 2.6vw, 1.9rem); line-height: 1.15; letter-spacing: -.015em; word-spacing: 0; text-transform: none; }
-.names { display: flex; flex-wrap: wrap; column-gap: .26em; margin: 40px 0 44px -.05em; padding: 0; list-style: none; font-size: clamp(2.2rem, 7.2vw, 4.75rem); font-weight: 850; line-height: 1.04; letter-spacing: -.03em; word-spacing: .06em; text-transform: uppercase; }
+.names { display: flex; flex-wrap: wrap; column-gap: .26em; margin: 40px 0 0 -.05em; padding: 0; list-style: none; font-size: clamp(2.2rem, 7.2vw, 4.75rem); font-weight: 850; line-height: 1.04; letter-spacing: -.03em; word-spacing: .06em; text-transform: uppercase; }
 .names li:nth-child(even) { color: var(--red); }
-.themes { max-width: 58ch; font-size: 1.125rem; }
 
 .reader { overflow: hidden; background: var(--ink); color: var(--cream); }
 .reader .inner { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 88px; align-items: center; }
@@ -42,8 +41,7 @@ h2 { font-size: clamp(2.4rem, 5.6vw, 4rem); }
 blockquote p { font: 500 clamp(1.8rem, 3.9vw, 2.9rem)/1.22 Literata, Georgia, serif; letter-spacing: -.02em; text-wrap: pretty; }
 blockquote em { color: #ff6a4d; font-style: normal; }
 blockquote footer { margin-top: 20px; opacity: .8; }
-.reader h2 { margin: 64px 0 12px; font-size: 1.5rem; letter-spacing: -.015em; word-spacing: 0; text-transform: none; }
-.reader-copy > p { max-width: 46ch; font-size: 1.125rem; }
+.reader-copy > p { max-width: 36ch; margin-top: 56px; font-size: 1.2rem; }
 
 .progress { position: relative; overflow: hidden; height: 760px; background: var(--red); color: var(--cream); }
 .progress .inner { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; padding-top: 88px; }
@@ -60,7 +58,6 @@ blockquote footer { margin-top: 20px; opacity: .8; }
 .start h2 { margin-bottom: 28px; font-size: clamp(2.6rem, 7.5vw, 5.25rem); }
 .start .store-link { background: var(--ink); color: var(--cream); }
 .start .store-link:hover { background: var(--red); }
-.start p { margin-top: 14px; font-size: .9375rem; }
 
 .site-footer { padding: 72px 0 56px; background: var(--paper); font-size: .9375rem; }
 .support { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
@@ -78,17 +75,17 @@ blockquote footer { margin-top: 20px; opacity: .8; }
 }
 
 @media (max-width: 760px) {
-  .hero-inner { display: block; height: 860px; padding-top: 44px; }
-  .hero-art { top: 230px; }
-  .hero .hero-note { margin-bottom: 40px; }
+  .hero-inner { display: block; height: 800px; padding-top: 44px; }
+  .hero-art { top: 180px; }
+  .hero-copy { margin-bottom: 48px; }
   .hero .device { width: 270px; margin: 0 auto; }
   .authors { padding: 72px 0 80px; }
-  .names { margin-top: 28px; margin-bottom: 32px; }
+  .names { margin-top: 28px; }
   .reader .inner { display: block; }
   .reader-window { height: 480px; }
   .reader .device { left: calc(50% - 135px); bottom: 40px; width: 270px; }
   .reader-copy { padding: 24px 0 80px; }
-  .reader h2 { margin-top: 48px; }
+  .reader-copy > p { margin-top: 40px; }
   .progress { height: 900px; }
   .progress .inner { display: block; padding-top: 72px; }
   .progress .device { width: 270px; margin: 48px auto 0; }
